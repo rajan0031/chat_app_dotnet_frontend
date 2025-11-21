@@ -1,0 +1,21 @@
+<!-- Username input shown until user enters -->
+<div *ngIf="flag === 0" class="username-container">
+  <input type="text" [(ngModel)]="userName" name="username" placeholder="Enter your username">
+  <button (click)="handleUserName()">Enter Username</button>
+</div>
+
+<!-- Chatroom only visible after username is set -->
+<div *ngIf="flag === 1" class="chat-container">
+  <h2>{{ title() }}</h2>
+
+  <div class="messages">
+    <div *ngFor="let msg of messages">
+      <strong>{{ msg.user }}:</strong> {{ msg.text }}
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input [(ngModel)]="message" placeholder="Type a message..." />
+    <button (click)="send()">Send</button>
+  </div>
+</div>
